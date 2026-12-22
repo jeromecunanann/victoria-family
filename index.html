@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victoria Family Ministry - Sign up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fb;--ink:#10223a;--muted:#5a6b80;--brand:#1f5fbf;--band:#10223a;--accent:#ff7a1a;--card:#fff;--line:#d9e1ec}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+header{background:var(--band);color:#fff;padding:36px 16px 72px}
+header div,main{max-width:640px;margin:0 auto}
+h1{font:700 34px/1.08 Outfit,sans-serif;margin:0 0 8px}
+header p{margin:0 0 8px;color:#c9d6e8}
+header .kicker{color:var(--accent);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:13px;margin-bottom:6px}
+header .verse{font-style:italic;color:#e8eef7;font-size:15px}
+header .eta{color:#fff;font-weight:600;margin:0}
+main{padding:0 16px 48px;margin-top:-48px}
+section{background:var(--card);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,34,58,.08)}
+h2{font:600 20px/1.2 Outfit,sans-serif;margin:0 0 4px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+label small{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:46px}
+input:focus,select:focus,textarea:focus{outline:3px solid #9cc0f5;border-color:var(--brand)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.step{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.step b{font-weight:600}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;padding:10px 12px;font-size:14px;cursor:pointer;min-height:44px;line-height:24px}
+.seg input:checked+span{background:var(--brand);color:#fff}
+.seg input:focus-visible+span{outline:3px solid #9cc0f5}
+.pic{display:flex;gap:12px;align-items:center;margin-top:12px}
+.picbox{flex:none;width:64px;height:64px;border-radius:50%;background:#eef2f7;display:grid;place-items:center;font-size:24px;overflow:hidden}
+.picbox img{width:100%;height:100%;object-fit:cover}
+.picbtn{display:inline-block;margin:0;padding:10px 14px;border:1px solid currentColor;border-radius:10px;font-weight:600;cursor:pointer;color:#1f5fbf}
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.kind{margin:0;position:relative}
+.kind input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;margin:0;pointer-events:none}
+.kind span{display:flex;flex-direction:column;justify-content:center;min-height:76px;padding:10px 12px;border:2px solid #cfe0fb;border-radius:14px;background:#eef4ff;color:var(--brand);font:700 18px/1.2 Outfit,sans-serif;cursor:pointer;text-align:center}
+.kind small{font:500 13px Inter,sans-serif;color:var(--muted)}
+.kind input:checked+span{background:var(--brand);color:#fff;border-color:var(--brand)}
+.kind input:checked+span small{color:#dbe7fb}
+.kind input:focus-visible+span{outline:3px solid #9cc0ff;outline-offset:2px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted)}
+.consent input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px}
+button{width:100%;font:600 17px Inter,sans-serif;padding:14px;border:0;border-radius:12px;background:var(--accent);color:#fff;min-height:52px;cursor:pointer}
+button:disabled{opacity:.6}
+button.ghost{background:#fff;color:var(--brand);border:1px solid var(--line);font-size:16px;min-height:48px}
+.kid{border:1px solid var(--line);border-radius:12px;padding:4px 14px 14px;margin-bottom:12px;position:relative}
+.kid .rm{position:absolute;top:8px;right:8px;width:auto;min-height:36px;padding:6px 10px;font-size:14px;background:none;color:#b42318}
+.err{color:#b42318;font-weight:600;margin:12px 0 0}
+.done{text-align:center;padding:40px 20px}
+.done h2{font-size:28px;margin-bottom:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div>
+  <p class="kicker">Victoria Family Ministry</p>
+  <h1>Welcome! 👋</h1>
+  <p>Masaya kami na nandito ka. Sagutan lang ito para makilala ka namin. Mga 3 minutes lang.</p>
+</div></header>
+<main>
+<form id="f" novalidate>
+  <section>
+    <h2>Sino ka?</h2>
+    <p class="hint">Pumili muna, para yung tamang tanong lang ang lalabas.</p>
+    <div class="kinds" role="radiogroup" aria-label="Sino ka?">
+      <label class="kind"><input type="radio" name="kind" value="men"><span>👨 Men</span></label>
+      <label class="kind"><input type="radio" name="kind" value="women"><span>👩 Women</span></label>
+      <label class="kind"><input type="radio" name="kind" value="youth"><span>🎓 Youth / student</span></label>
+      <label class="kind"><input type="radio" name="kind" value="kids"><span>🧒 Kids <small>(parent fills in)</small></span></label>
+    </div>
+  </section>
+  <div id="rest" hidden>
+  <section>
+    <h2 id="aboutTitle">About you</h2>
+    <p class="hint">Fields with * are required.</p>
+    <label for="fullname">Full name *</label>
+    <input id="fullname" name="Full name" autocomplete="name" required>
+    <div class="pic"><span class="picbox" id="myPicBox" aria-hidden="true">📷</span>
+      <div><label for="myPic" class="picbtn">Add your profile picture</label><input id="myPic" type="file" accept="image/*" hidden>
+      <p class="hint" style="margin:4px 0 0">Optional. Para makilala ka ng leaders mo.</p></div></div>
+    <div class="two">
+      <div><label for="nickname">Nickname</label><input id="nickname" name="Nickname"></div>
+      <div><label for="birthday">Birthday *</label><input id="birthday" name="Birthday" type="date" required></div>
+    </div>
+    <div data-for="kids">
+      <label for="parentName">Parent / guardian full name *</label><input id="parentName" name="Family" autocomplete="off">
+    </div>
+    <div class="two">
+      <div data-for="youth kids"><label for="gender">Gender</label>
+        <select id="gender" name="Gender"><option value="">Select</option><option>Male</option><option>Female</option></select></div>
+      <div><label for="mobile" id="mobileLabel">Mobile number</label><input id="mobile" name="Mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX"></div>
+    </div>
+    <div class="two" data-for="men women youth">
+      <div><label for="email">Email</label><input id="email" name="Email" type="email" autocomplete="email"></div>
+      <div><label for="fb">Facebook name or link <small>(for Messenger)</small></label><input id="fb" name="Facebook" placeholder="facebook.com/yourname"></div>
+    </div>
+    <label for="address">Taga saan ka? * <small>(Barangay, City)</small></label>
+    <input id="address" name="Address" required>
+    <div data-for="youth kids"><label for="school" id="schoolLabel">School</label><input id="school" name="School or work"></div>
+  </section>
+
+  <section data-for="men women">
+    <h2>Your life right now</h2>
+    <div class="two">
+      <div><label for="civil">Civil status</label>
+        <select id="civil" name="Civil status"><option value="">Select</option><option>Single</option><option>Married</option><option>Single parent</option><option>Widowed</option><option>Separated</option></select></div>
+      <div><label for="kids">Number of kids</label><input id="kids" name="Kids" type="number" min="0" max="20" inputmode="numeric" placeholder="0"></div>
+    </div>
+    <div class="two">
+      <div><label for="stage">Ano ang ginagawa mo?</label>
+        <select id="stage" name="Life stage"><option value="">Select</option><option>Student</option><option>Working</option><option>Self-employed</option><option>Homemaker</option><option>Looking for work</option><option>Retired</option></select></div>
+      <div><label for="work">School or workplace</label><input id="work" name="School or work"></div>
+    </div>
+  </section>
+
+  <section id="vgSection" data-for="men women">
+    <h2>Your Victory Group</h2>
+    <div class="two">
+      <div hidden><label for="ministry">Ministry</label>
+        <select id="ministry"><option value="">Select</option></select></div>
+      <div><label for="vg">VG leader</label>
+        <select id="vg" name="Victory Group"><option value="">Select your VG leader</option></select></div>
+    </div>
+    <p class="hint" id="leaderInfo" style="margin:8px 0 0"></p>
+    <div id="otherWrap" hidden>
+      <label for="leaderOther">Leader's name</label>
+      <input id="leaderOther" name="Leader">
+    </div>
+  </section>
+
+  <section data-for="men women youth">
+    <h2>Your discipleship journey</h2>
+    <p class="hint">Saan ka na? It's okay kung "Not yet" pa, we'll walk with you.</p>
+    <div id="steps"></div>
+  </section>
+
+  <section data-for="men women">
+    <h2>Your kids <small style="font:400 14px Inter,sans-serif;color:var(--muted)">(optional)</small></h2>
+    <p class="hint">Parents, you can add your children here so they are part of Kids Church. Hindi na nila kailangang mag-fill out.</p>
+    <div id="kidsList"></div>
+    <button type="button" class="ghost" id="addKid">+ Add a child</button>
+  </section>
+
+  <section>
+    <h2>How can we pray for you?</h2>
+    <label for="prayer">Prayer request <small>(optional, only your leaders will see this)</small></label>
+    <textarea id="prayer" name="Prayer request" rows="3"></textarea>
+    <label class="consent" for="consent"><input id="consent" type="checkbox"> I agree that my information will be kept by my church leaders and used only for discipleship, care, and church events.</label>
+    <p class="err" id="err" role="alert" hidden></p>
+    <p style="margin:16px 0 0"><button id="go" type="submit">Submit</button></p>
+  </section>
+  </div>
+</form>
+<section class="done" id="done" hidden>
+  <h2 id="doneTitle">Salamat!</h2>
+  <p id="doneText">Natanggap na ng leaders mo ang info mo. God bless!</p>
+</section>
+</main>
+
+<script>
+{
+const API = "https://script.google.com/macros/s/AKfycbz7QtGOmuhYLEicgVF6xeA3fLvM6mAVCZNdeCztAsGgYV5_Y3PkkIOZYY65AyutVQHM/exec";
+const GROUPS = [{"group": "Fishers of Men", "ministry": "Men", "leader": "Jerome Cunanan"}, {"group": "Christ Ambassadors", "ministry": "Men", "leader": "Joriel Cunanan"}, {"group": "Shepherd's Bros", "ministry": "Men", "leader": "Jocris Cunanan"}, {"group": "Faith Sisters", "ministry": "Women", "leader": "Love Cunanan"}, {"group": "His Chosen Ones", "ministry": "Women", "leader": "Elizabeth Corpuz"}, {"group": "Rooted and Rising", "ministry": "Women", "leader": "Carvi Cunanan"}, {"group": "Campus VG - Nick", "ministry": "Campus", "leader": "Nick Nuguid"}, {"group": "Campus VG - Mariz", "ministry": "Campus", "leader": "Mariz Nuguid"}, {"group": "Kids Church", "ministry": "Kids", "leader": "Jonalyn Cordoba"}];
+const STEPS = [
+  ['ONE 2 ONE', 'Done', 'Ongoing'],
+  ['Spiritual Foundations', 'Done', 'Ongoing'],
+  ['Water baptism', 'Done'],
+  ['Making Disciples', 'Done', 'Ongoing'],
+  ['Empowering Leaders', 'Done', 'Ongoing'],
+  ['Leadership 113', 'Done', 'Ongoing'],
+  ['Leading a VG', 'Done']
+];
+const LABELS = { 'Leading a VG': 'Leading a Victory Group', 'Water baptism': 'Water baptism' };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+const min = $('ministry'), vg = $('vg');
+function fillMinistries(){ min.length = 1; [...new Set(GROUPS.map(g => g.ministry).filter(Boolean))].forEach(m => { const o = document.createElement('option'); o.value = m; o.textContent = m; min.appendChild(o); }); }
+fillMinistries();
+// refresh the VG leader list from the Sheet (the list above is a fallback)
+fetch(API + '?api=groups', { credentials: 'omit' }).then(r => r.json()).then(list => { if (Array.isArray(list) && list.length) { const keepM = min.value, keepV = vg.value; GROUPS.splice(0, GROUPS.length, ...list); fillMinistries(); min.value = keepM; fillGroups(); vg.value = keepV; showLeader(); } }).catch(() => {});
+function fillGroups(){
+  vg.length = 1;
+  GROUPS.filter(g => !min.value || g.ministry === min.value).forEach(g => { const o = document.createElement('option'); o.value = g.group; o.textContent = g.leader || g.group; vg.appendChild(o); });
+  const o = document.createElement('option'); o.value = '__other'; o.textContent = 'Wala pa / not sure'; vg.appendChild(o);
+  showLeader();
+}
+function showLeader(){
+  const g = GROUPS.find(x => x.group === vg.value);
+  $('leaderInfo').textContent = '';
+  $('otherWrap').hidden = vg.value !== '__other';
+  if (g && !min.value) min.value = g.ministry;
+}
+min.addEventListener('change', fillGroups);
+vg.addEventListener('change', showLeader);
+fillGroups();
+// "Sino ka?" decides which questions show, so the form is short (Jerome's rule).
+// Youth and kids don't pick a VG leader.
+const KIND = {
+  men:   { Gender: 'Male', Ministry: 'Men' },
+  women: { Gender: 'Female', Ministry: 'Women' },
+  youth: { Ministry: 'Campus', 'Life stage': 'Student' },
+  kids:  { Ministry: 'Kids', 'Life stage': 'Kid' }
+};
+const kind = () => (document.querySelector('input[name=kind]:checked') || {}).value || '';
+function showKind(){
+  const k = kind();
+  $('rest').hidden = !k;
+  document.querySelectorAll('[data-for]').forEach(el => { el.hidden = !el.dataset.for.split(' ').includes(k); });
+  $('aboutTitle').textContent = k === 'kids' ? 'About your child' : 'About you';
+  $('mobileLabel').textContent = k === 'kids' ? "Parent's mobile number" : 'Mobile number';
+  $('schoolLabel').textContent = k === 'kids' ? 'School and grade' : 'School';
+  document.querySelector('label[for=myPic]').textContent = k === 'kids' ? "Add your child's picture" : 'Add your profile picture';
+  if (k === 'men' || k === 'women') { min.value = KIND[k].Ministry; if (min.value !== KIND[k].Ministry) min.value = ''; fillGroups(); }
+}
+document.querySelectorAll('input[name=kind]').forEach(r => r.addEventListener('change', showKind));
+
+$('steps').innerHTML = STEPS.map(([name, ...opts], i) => {
+  const choices = opts.concat(['Not yet']);
+  return '<div class="step" role="radiogroup" aria-label="' + esc(name) + '"><b>' + esc(LABELS[name] || name) + '</b><div class="seg">' +
+    choices.map((c, j) => '<label style="margin:0"><input type="radio" id="s' + i + '_' + j + '" name="step' + i + '" value="' + esc(c === 'Not yet' ? '' : c) + '"' + (c === 'Not yet' ? ' checked' : '') + '><span>' + esc(c) + '</span></label>').join('') +
+    '</div></div>';
+}).join('');
+
+function shrinkPhoto(file){
+  return new Promise((ok, no) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { // bigger picture so it can be viewed large; stays under the 45k Sheet limit
+      const k = Math.min(img.width, img.height); let out = '';
+      for (const [S, q] of [[400, .75], [400, .6], [340, .6], [280, .55], [200, .5]]) {
+        const c = document.createElement('canvas'); c.width = c.height = S;
+        c.getContext('2d').drawImage(img, (img.width - k) / 2, (img.height - k) / 2, k, k, 0, 0, S, S);
+        out = c.toDataURL('image/jpeg', q); if (out.length < 42000) break;
+      }
+      URL.revokeObjectURL(url); ok(out); };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error('Hindi mabasa ang picture. Subukan ang ibang photo.')); };
+    img.src = url;
+  });
+}
+function picInput(input, box, holder){
+  input.addEventListener('change', async () => {
+    if (!input.files[0]) return;
+    try { holder.photo = await shrinkPhoto(input.files[0]); box.innerHTML = '<img alt="" src="' + holder.photo + '">'; }
+    catch (ex) { alert(ex.message); }
+  });
+}
+const me = { photo: '' };
+picInput($('myPic'), $('myPicBox'), me);
+
+let kidN = 0;
+function addKid(){
+  const i = kidN++, d = document.createElement('div');
+  d.className = 'kid';
+  d.innerHTML = '<button type="button" class="rm" aria-label="Remove child">Remove</button>' +
+    '<label for="k' + i + 'n">Child\'s full name</label><input id="k' + i + 'n" data-k="Full name">' +
+    '<div class="two"><div><label for="k' + i + 'b">Birthday</label><input id="k' + i + 'b" type="date" data-k="Birthday"></div>' +
+    '<div><label for="k' + i + 'g">Gender</label><select id="k' + i + 'g" data-k="Gender"><option value="">Select</option><option>Male</option><option>Female</option></select></div></div>' +
+    '<div class="two"><div><label for="k' + i + 'nn">Nickname</label><input id="k' + i + 'nn" data-k="Nickname"></div>' +
+    '<div><label for="k' + i + 's">School and grade</label><input id="k' + i + 's" data-k="School or work"></div></div>' +
+    '<div class="pic"><span class="picbox" aria-hidden="true">📷</span><div><label for="k' + i + 'p" class="picbtn">Add child\'s picture</label><input id="k' + i + 'p" type="file" accept="image/*" hidden></div></div>';
+  d.querySelector('.rm').onclick = () => d.remove();
+  d.photo = '';
+  picInput(d.querySelector('input[type=file]'), d.querySelector('.picbox'), d);
+  $('kidsList').appendChild(d);
+}
+$('addKid').addEventListener('click', addKid);
+
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const err = $('err'); err.hidden = true;
+  const data = {};
+  const k = kind();
+  document.querySelectorAll('#f [name]').forEach(el => { if (el.type !== 'radio' && !el.closest('[hidden]')) data[el.name] = el.value.trim(); });
+  if (vg.value === '__other') data['Victory Group'] = ''; else delete data['Leader'];
+  data['Ministry'] = min.value;
+  if (k !== 'men' && k !== 'women') { data['Victory Group'] = ''; data['Leader'] = ''; }
+  Object.entries(KIND[k] || {}).forEach(([f, v]) => { if (!data[f]) data[f] = v; });
+  if (k === 'kids') { const kg = GROUPS.find(g => /kid/i.test(g.ministry)); if (kg) data['Victory Group'] = kg.group; }
+  if (k !== 'kids') STEPS.forEach(([name], i) => { const c = document.querySelector('input[name="step' + i + '"]:checked'); data[name] = c ? c.value : ''; });
+  data.consent = $('consent').checked;
+  if (me.photo) data['Photo'] = me.photo;
+  data.children = k !== 'men' && k !== 'women' ? [] : [...document.querySelectorAll('.kid')].map(k => { const o = {}; k.querySelectorAll('[data-k]').forEach(el => o[el.dataset.k] = el.value.trim()); if (k.photo) o['Photo'] = k.photo; return o; }).filter(o => o['Full name']);
+  const miss = [];
+  if (!data['Full name']) miss.push('full name');
+  if (!data['Birthday']) miss.push('birthday');
+  if (!data['Address']) miss.push('where you live');
+  if (k === 'kids' && !data['Family']) miss.push("parent's name");
+  if (miss.length) { err.textContent = 'Please fill in your ' + miss.join(', ') + '.'; err.hidden = false; return; }
+  if (!data.consent) { err.textContent = 'Please tick the privacy box to continue.'; err.hidden = false; return; }
+  const btn = $('go'); btn.disabled = true; btn.textContent = 'Sending...';
+  const fail = msg => { btn.disabled = false; btn.textContent = 'Submit'; err.textContent = msg || 'Hindi na-send. Paki-check ang internet at subukan ulit.'; err.hidden = false; };
+  fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'submit', data: data }) })
+    .then(r => r.json())
+    .then(out => {
+      if (!out || !out.ok) return fail(out && out.error);
+      const res = out.result;
+      $('f').hidden = true; $('done').hidden = false;
+      $('doneText').textContent = (res && res.updated ? 'Na-update na ang info mo.' : 'Natanggap na ng leaders mo ang info mo.') + (res && res.kids ? ' Kasama ang ' + res.kids + (res.kids > 1 ? ' kids' : ' child') + ' mo.' : '') + ' God bless!';
+      window.scrollTo(0, 0);
+      btn.disabled = false; btn.textContent = 'Submit';
+      $('f').reset(); $('kidsList').innerHTML = ''; me.photo = ''; $('myPicBox').textContent = '📷'; showKind(); fillGroups();
+    })
+    .catch(() => fail());
+});
+}
+</script>
+</body>
+</html>
